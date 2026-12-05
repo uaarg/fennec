@@ -1,7 +1,7 @@
-# Usage (from firmware-rs/): cargo build-emu && renode renode/blinky.resc
+# Usage (from firmware-rs/): cargo build-emu && renode renode/discovery.resc
 
 $repl?=@renode/discovery.repl
-$bin?=@target/emulation/thumbv7em-none-eabihf/debug/blinky
+$bin?=@target/emulation/thumbv7em-none-eabihf/debug/fennec-fw
 
 mach create "discovery"
 machine LoadPlatformDescription $repl

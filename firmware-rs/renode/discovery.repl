@@ -9,6 +9,29 @@ gpioPortD:
     14 -> led_red@0
     15 -> led_blue@0
 
+// Renode's STM32F4 I2C model advances one byte every 8 APB cycles (0.5 us at 16 MHz), ~180x
+// faster than a real 100 kHz I2C byte. With Renode's default 100 MIPS the CPU can't set STOP before
+// the model "receives" another byte, which wedges Embassy's I2C reads. A faster emulated CPU
+// restores the real ordering (works from 400 MIPS; 1000 gives margin).
+cpu:
+    PerformanceInMips: 1000
+
 // Renode's timers ignore RCC. Match the firmware's TIM2 clock (16 MHz HSI).
 timer2:
     frequency: 16000000
+
+// Renode's STM32 UARTs assume an 8 MHz clock. The firmware's APB clocks are
+// 16 MHz (HSI), so set this or BaudRate reads half the real value.
+usart1:
+    frequency: 16000000
+usart2:
+    frequency: 16000000
+usart3:
+    frequency: 16000000
+
+// u-blox MAX-M10S GNSS module on I2C2 at 0x42 (as on the real Nucleo wiring), with its UART
+// port also wired to USART3 (module TXD -> MCU RX, MCU TX -> module RXD).
+gnss: UART.UbloxMaxM10S @ i2c2 0x42
+    uart: usart3
+    preinit:
+        include @models/UbloxMaxM10S.cs

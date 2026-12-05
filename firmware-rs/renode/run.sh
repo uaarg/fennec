@@ -11,4 +11,4 @@ script_dir="$(cd "$(dirname "$0")" && pwd)"
 elf="$(realpath "$1")"
 
 exec renode --console \
-    -e "\$repl=@${script_dir}/discovery.repl; \$bin=@${elf}; include @${script_dir}/blinky.resc"
+    -e "\$repl=@${script_dir}/discovery.repl; \$bin=@${elf}; include @${script_dir}/discovery.resc"

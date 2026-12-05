@@ -2,7 +2,8 @@
 target = "thumbv7em-none-eabihf"
 
 [target.thumbv7em-none-eabihf]
-runner = "probe-rs run --chip STM32F407VGTx"
+# Hardware build: NUCLEO-F446ZE. (Emulation builds override this, see run-emu.)
+runner = "probe-rs run --chip STM32F446ZE"
 rustflags = [
   "-C", "linker=flip-link",
   "-C", "link-arg=-Tlink.x",
